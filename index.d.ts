@@ -46,7 +46,8 @@ export interface Binding {
 /**
  * Return the tag of `object` in the registry of `binding`. If `object` belongs to another
  * addon, take its handle and adopt it into the registry of `binding` first.
- * @throws A `TypeError` when `object` has no handle.
+ * @throws A `TypeError` when `object` is neither an object nor `null`, or has no handle. The
+ * message names it `name`.
  */
-export function adopt(binding: Binding, object: Wrapper): number
-export function adopt(binding: Binding, object: null | undefined): null
+export function adopt(binding: Binding, object: Wrapper, name?: string): number
+export function adopt(binding: Binding, object: null, name?: string): null
