@@ -168,6 +168,12 @@ class Box {
 }
 ```
 
+`adopt()` returns `null` for `null`, so an argument that takes `nullptr` passes straight through. Any other value that is not an object, `undefined` included, throws a `TypeError`. Pass the name of the argument as a third argument to have the error name it:
+
+```js
+registry.adopt(binding, child, 'child')
+```
+
 ## License
 
 Apache-2.0
